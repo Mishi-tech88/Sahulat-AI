@@ -1,0 +1,633 @@
+[
+  {
+    "file": "bookings.csv",
+    "type": "csv",
+    "rows": 8073,
+    "columns": [
+      "booking_id",
+      "customer_id",
+      "provider_id",
+      "service_id",
+      "area",
+      "booked_at",
+      "scheduled_for",
+      "status",
+      "quoted_price_pkr",
+      "channel"
+    ],
+    "dtypes": {
+      "booking_id": "str",
+      "customer_id": "str",
+      "provider_id": "str",
+      "service_id": "str",
+      "area": "str",
+      "booked_at": "str",
+      "scheduled_for": "str",
+      "status": "str",
+      "quoted_price_pkr": "int64",
+      "channel": "str"
+    },
+    "null_counts": {
+      "booking_id": 0,
+      "customer_id": 0,
+      "provider_id": 0,
+      "service_id": 0,
+      "area": 0,
+      "booked_at": 0,
+      "scheduled_for": 0,
+      "status": 0,
+      "quoted_price_pkr": 0,
+      "channel": 0
+    },
+    "duplicate_rows": 0,
+    "sample_head": [
+      {
+        "booking_id": "B000001",
+        "customer_id": "C01151",
+        "provider_id": "P0025",
+        "service_id": "S016",
+        "area": "DHA",
+        "booked_at": "2025-01-01 19:00:00",
+        "scheduled_for": "2025-01-04",
+        "status": "No-show",
+        "quoted_price_pkr": 6430,
+        "channel": "AI Assistant"
+      },
+      {
+        "booking_id": "B000002",
+        "customer_id": "C00746",
+        "provider_id": "P0101",
+        "service_id": "S004",
+        "area": "Gulistan-e-Johar",
+        "booked_at": "2025-01-01 19:45:00",
+        "scheduled_for": "2025-01-01",
+        "status": "In Progress",
+        "quoted_price_pkr": 7240,
+        "channel": "App"
+      },
+      {
+        "booking_id": "B000003",
+        "customer_id": "C00891",
+        "provider_id": "P0104",
+        "service_id": "S013",
+        "area": "Clifton",
+        "booked_at": "2025-01-01 21:45:00",
+        "scheduled_for": "2025-01-03",
+        "status": "Pending",
+        "quoted_price_pkr": 5160,
+        "channel": "App"
+      }
+    ]
+  },
+  {
+    "file": "bookings_lookup.xlsx",
+    "type": "xlsx",
+    "rows": 60,
+    "columns": [
+      "booking_id",
+      "customer_id",
+      "provider_id",
+      "service_id",
+      "area",
+      "booked_at",
+      "scheduled_for",
+      "status",
+      "quoted_price_pkr",
+      "channel",
+      "service_name",
+      "refund_eligible"
+    ],
+    "null_counts": {
+      "booking_id": 0,
+      "customer_id": 0,
+      "provider_id": 0,
+      "service_id": 0,
+      "area": 0,
+      "booked_at": 0,
+      "scheduled_for": 0,
+      "status": 0,
+      "quoted_price_pkr": 0,
+      "channel": 0,
+      "service_name": 0,
+      "refund_eligible": 0
+    },
+    "duplicate_rows": 0,
+    "sample_head": [
+      {
+        "booking_id": "B000042",
+        "customer_id": "C00857",
+        "provider_id": "P0018",
+        "service_id": "S016",
+        "area": "Nazimabad",
+        "booked_at": "2025-01-04 10:15:00",
+        "scheduled_for": "2025-01-04",
+        "status": "Completed",
+        "quoted_price_pkr": 7050,
+        "channel": "App",
+        "service_name": "Quran Tutor",
+        "refund_eligible": "No"
+      },
+      {
+        "booking_id": "B000484",
+        "customer_id": "C00373",
+        "provider_id": "P0031",
+        "service_id": "S014",
+        "area": "Malir",
+        "booked_at": "2025-02-17 20:15:00",
+        "scheduled_for": "2025-02-17",
+        "status": "In Progress",
+        "quoted_price_pkr": 3260,
+        "channel": "Web",
+        "service_name": "Gas Bill",
+        "refund_eligible": "Yes"
+      },
+      {
+        "booking_id": "B000620",
+        "customer_id": "C00093",
+        "provider_id": "P0097",
+        "service_id": "S007",
+        "area": "Saddar",
+        "booked_at": "2025-03-03 11:15:00",
+        "scheduled_for": "2025-03-05",
+        "status": "Pending",
+        "quoted_price_pkr": 1700,
+        "channel": "AI Assistant",
+        "service_name": "GP Consultation",
+        "refund_eligible": "No"
+      }
+    ]
+  },
+  {
+    "file": "customer_requests.xlsx",
+    "type": "xlsx",
+    "rows": 40,
+    "columns": [
+      "Customer Name",
+      "Email",
+      "Booking ID",
+      "Subject",
+      "Message",
+      "Date"
+    ],
+    "null_counts": {
+      "Customer Name": 0,
+      "Email": 0,
+      "Booking ID": 0,
+      "Subject": 0,
+      "Message": 0,
+      "Date": 0
+    },
+    "duplicate_rows": 0,
+    "sample_head": [
+      {
+        "Customer Name": "Danish Memon",
+        "Email": "danish.memon677@example.pk",
+        "Booking ID": "B006596",
+        "Subject": "Doctor visit time",
+        "Message": "Can I reschedule my GP consultation B006596 to tomorrow evening?",
+        "Date": "2026-12-02"
+      },
+      {
+        "Customer Name": "Rizwan Shah",
+        "Email": "rizwan.shah892@example.pk",
+        "Booking ID": "B001995",
+        "Subject": "Where is my plumber?",
+        "Message": "My plumber booking B001995 was for today 3pm and nobody came. Please update.",
+        "Date": "2026-12-05"
+      },
+      {
+        "Customer Name": "Rabia Zaidi",
+        "Email": "rabia.zaidi300@example.pk",
+        "Booking ID": "B003156",
+        "Subject": "Overcharged",
+        "Message": "I was charged more than the quoted price for booking B003156.",
+        "Date": "2026-12-04"
+      }
+    ]
+  },
+  {
+    "file": "customers.csv",
+    "type": "csv",
+    "rows": 1200,
+    "columns": [
+      "customer_id",
+      "full_name",
+      "gender",
+      "email",
+      "phone",
+      "area",
+      "city",
+      "signup_date",
+      "preferred_language"
+    ],
+    "dtypes": {
+      "customer_id": "str",
+      "full_name": "str",
+      "gender": "str",
+      "email": "str",
+      "phone": "str",
+      "area": "str",
+      "city": "str",
+      "signup_date": "str",
+      "preferred_language": "str"
+    },
+    "null_counts": {
+      "customer_id": 0,
+      "full_name": 0,
+      "gender": 0,
+      "email": 0,
+      "phone": 0,
+      "area": 0,
+      "city": 0,
+      "signup_date": 0,
+      "preferred_language": 0
+    },
+    "duplicate_rows": 0,
+    "sample_head": [
+      {
+        "customer_id": "C00001",
+        "full_name": "Areeba Memon",
+        "gender": "F",
+        "email": "areeba.memon1@example.pk",
+        "phone": "0348-2721960",
+        "area": "North Nazimabad",
+        "city": "Karachi",
+        "signup_date": "2026-03-07",
+        "preferred_language": "Roman Urdu"
+      },
+      {
+        "customer_id": "C00002",
+        "full_name": "Yasir Mirza",
+        "gender": "M",
+        "email": "yasir.mirza2@example.pk",
+        "phone": "0347-5025425",
+        "area": "Gulshan-e-Iqbal",
+        "city": "Karachi",
+        "signup_date": "2025-03-24",
+        "preferred_language": "English"
+      },
+      {
+        "customer_id": "C00003",
+        "full_name": "Saba Qureshi",
+        "gender": "F",
+        "email": "saba.qureshi3@example.pk",
+        "phone": "0330-9225646",
+        "area": "FB Area",
+        "city": "Karachi",
+        "signup_date": "2025-11-18",
+        "preferred_language": "English"
+      }
+    ]
+  },
+  {
+    "file": "payments.csv",
+    "type": "csv",
+    "rows": 5088,
+    "columns": [
+      "payment_id",
+      "booking_id",
+      "method",
+      "amount_pkr",
+      "paid_at",
+      "is_flagged_fraud"
+    ],
+    "dtypes": {
+      "payment_id": "str",
+      "booking_id": "str",
+      "method": "str",
+      "amount_pkr": "int64",
+      "paid_at": "str",
+      "is_flagged_fraud": "int64"
+    },
+    "null_counts": {
+      "payment_id": 0,
+      "booking_id": 0,
+      "method": 0,
+      "amount_pkr": 0,
+      "paid_at": 0,
+      "is_flagged_fraud": 0
+    },
+    "duplicate_rows": 0,
+    "sample_head": [
+      {
+        "payment_id": "T000002",
+        "booking_id": "B000002",
+        "method": "Card",
+        "amount_pkr": 7240,
+        "paid_at": "2025-01-02 03:45:00",
+        "is_flagged_fraud": 0
+      },
+      {
+        "payment_id": "T000004",
+        "booking_id": "B000004",
+        "method": "JazzCash",
+        "amount_pkr": 2010,
+        "paid_at": "2025-01-03 10:00:00",
+        "is_flagged_fraud": 0
+      },
+      {
+        "payment_id": "T000005",
+        "booking_id": "B000005",
+        "method": "JazzCash",
+        "amount_pkr": 2010,
+        "paid_at": "2025-01-01 10:45:00",
+        "is_flagged_fraud": 0
+      }
+    ]
+  },
+  {
+    "file": "provider_availability.csv",
+    "type": "csv",
+    "rows": 3166,
+    "columns": [
+      "provider_id",
+      "date",
+      "slot"
+    ],
+    "dtypes": {
+      "provider_id": "str",
+      "date": "str",
+      "slot": "str"
+    },
+    "null_counts": {
+      "provider_id": 0,
+      "date": 0,
+      "slot": 0
+    },
+    "duplicate_rows": 0,
+    "sample_head": [
+      {
+        "provider_id": "P0001",
+        "date": "2026-12-06",
+        "slot": "11:00"
+      },
+      {
+        "provider_id": "P0001",
+        "date": "2026-12-07",
+        "slot": "09:00"
+      },
+      {
+        "provider_id": "P0001",
+        "date": "2026-12-07",
+        "slot": "13:00"
+      }
+    ]
+  },
+  {
+    "file": "providers.csv",
+    "type": "csv",
+    "rows": 180,
+    "columns": [
+      "provider_id",
+      "provider_name",
+      "service_id",
+      "category",
+      "areas_served",
+      "rating_avg",
+      "years_experience",
+      "verified",
+      "joined_date"
+    ],
+    "dtypes": {
+      "provider_id": "str",
+      "provider_name": "str",
+      "service_id": "str",
+      "category": "str",
+      "areas_served": "str",
+      "rating_avg": "float64",
+      "years_experience": "int64",
+      "verified": "bool",
+      "joined_date": "str"
+    },
+    "null_counts": {
+      "provider_id": 0,
+      "provider_name": 0,
+      "service_id": 0,
+      "category": 0,
+      "areas_served": 0,
+      "rating_avg": 0,
+      "years_experience": 0,
+      "verified": 0,
+      "joined_date": 0
+    },
+    "duplicate_rows": 0,
+    "sample_head": [
+      {
+        "provider_id": "P0001",
+        "provider_name": "Mahnoor Javed",
+        "service_id": "S004",
+        "category": "Home Services",
+        "areas_served": "PECHS;Clifton;DHA;North Nazimabad",
+        "rating_avg": 3.34,
+        "years_experience": 2,
+        "verified": true,
+        "joined_date": "2026-02-01"
+      },
+      {
+        "provider_id": "P0002",
+        "provider_name": "Faisal Javed",
+        "service_id": "S013",
+        "category": "Bills & Top-ups",
+        "areas_served": "DHA;Gulshan-e-Iqbal;Nazimabad;North Nazimabad;Saddar",
+        "rating_avg": 3.98,
+        "years_experience": 18,
+        "verified": true,
+        "joined_date": "2025-01-09"
+      },
+      {
+        "provider_id": "P0003",
+        "provider_name": "Areeba Mirza",
+        "service_id": "S017",
+        "category": "Education",
+        "areas_served": "Gulshan-e-Iqbal;DHA",
+        "rating_avg": 4.56,
+        "years_experience": 8,
+        "verified": true,
+        "joined_date": "2025-04-10"
+      }
+    ]
+  },
+  {
+    "file": "providers.json",
+    "type": "json",
+    "rows": 180,
+    "columns": [
+      "provider_id",
+      "provider_name",
+      "service_id",
+      "category",
+      "areas_served",
+      "rating_avg",
+      "years_experience",
+      "verified",
+      "joined_date",
+      "service_name",
+      "min_price_pkr",
+      "max_price_pkr"
+    ],
+    "null_counts": {
+      "provider_id": 0,
+      "provider_name": 0,
+      "service_id": 0,
+      "category": 0,
+      "areas_served": 0,
+      "rating_avg": 0,
+      "years_experience": 0,
+      "verified": 0,
+      "joined_date": 0,
+      "service_name": 0,
+      "min_price_pkr": 0,
+      "max_price_pkr": 0
+    },
+    "duplicate_rows": 0,
+    "sample_head": [
+      {
+        "provider_id": "P0001",
+        "provider_name": "Mahnoor Javed",
+        "service_id": "S004",
+        "category": "Home Services",
+        "areas_served": "PECHS;Clifton;DHA;North Nazimabad",
+        "rating_avg": 3.34,
+        "years_experience": 2,
+        "verified": true,
+        "joined_date": "2026-02-01",
+        "service_name": "Deep Cleaning",
+        "min_price_pkr": 3000,
+        "max_price_pkr": 9000
+      },
+      {
+        "provider_id": "P0002",
+        "provider_name": "Faisal Javed",
+        "service_id": "S013",
+        "category": "Bills & Top-ups",
+        "areas_served": "DHA;Gulshan-e-Iqbal;Nazimabad;North Nazimabad;Saddar",
+        "rating_avg": 3.98,
+        "years_experience": 18,
+        "verified": true,
+        "joined_date": "2025-01-09",
+        "service_name": "Internet Bill",
+        "min_price_pkr": 2500,
+        "max_price_pkr": 6000
+      },
+      {
+        "provider_id": "P0003",
+        "provider_name": "Areeba Mirza",
+        "service_id": "S017",
+        "category": "Education",
+        "areas_served": "Gulshan-e-Iqbal;DHA",
+        "rating_avg": 4.56,
+        "years_experience": 8,
+        "verified": true,
+        "joined_date": "2025-04-10",
+        "service_name": "Coding Class",
+        "min_price_pkr": 4000,
+        "max_price_pkr": 15000
+      }
+    ]
+  },
+  {
+    "file": "reviews.csv",
+    "type": "csv",
+    "rows": 2274,
+    "columns": [
+      "review_id",
+      "booking_id",
+      "rating",
+      "comment",
+      "reviewed_at"
+    ],
+    "dtypes": {
+      "review_id": "str",
+      "booking_id": "str",
+      "rating": "int64",
+      "comment": "str",
+      "reviewed_at": "str"
+    },
+    "null_counts": {
+      "review_id": 0,
+      "booking_id": 0,
+      "rating": 0,
+      "comment": 0,
+      "reviewed_at": 0
+    },
+    "duplicate_rows": 0,
+    "sample_head": [
+      {
+        "review_id": "R000004",
+        "booking_id": "B000004",
+        "rating": 4,
+        "comment": "Very professional, came on time.",
+        "reviewed_at": "2025-01-08"
+      },
+      {
+        "review_id": "R000005",
+        "booking_id": "B000005",
+        "rating": 2,
+        "comment": "Booking cancelled without informing me.",
+        "reviewed_at": "2025-01-05"
+      },
+      {
+        "review_id": "R000006",
+        "booking_id": "B000006",
+        "rating": 4,
+        "comment": "Great experience, highly recommended.",
+        "reviewed_at": "2025-01-08"
+      }
+    ]
+  },
+  {
+    "file": "sahulat_policies_faq.md",
+    "type": "text",
+    "size_bytes": 1286
+  },
+  {
+    "file": "services.csv",
+    "type": "csv",
+    "rows": 17,
+    "columns": [
+      "service_id",
+      "category",
+      "service_name",
+      "min_price_pkr",
+      "max_price_pkr"
+    ],
+    "dtypes": {
+      "service_id": "str",
+      "category": "str",
+      "service_name": "str",
+      "min_price_pkr": "int64",
+      "max_price_pkr": "int64"
+    },
+    "null_counts": {
+      "service_id": 0,
+      "category": 0,
+      "service_name": 0,
+      "min_price_pkr": 0,
+      "max_price_pkr": 0
+    },
+    "duplicate_rows": 0,
+    "sample_head": [
+      {
+        "service_id": "S001",
+        "category": "Home Services",
+        "service_name": "AC Repair",
+        "min_price_pkr": 2500,
+        "max_price_pkr": 6000
+      },
+      {
+        "service_id": "S002",
+        "category": "Home Services",
+        "service_name": "Electrician",
+        "min_price_pkr": 800,
+        "max_price_pkr": 3000
+      },
+      {
+        "service_id": "S003",
+        "category": "Home Services",
+        "service_name": "Plumber",
+        "min_price_pkr": 700,
+        "max_price_pkr": 2800
+      }
+    ]
+  }
+]

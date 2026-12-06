@@ -1,0 +1,14 @@
+{
+  "providers": {
+    "original": 360,
+    "cleaned": 180
+  },
+  "bookings": {
+    "original": 8073,
+    "cleaned": 8073
+  },
+  "payments": {
+    "original": 5088,
+    "cleaned": 5088
+  }
+}
