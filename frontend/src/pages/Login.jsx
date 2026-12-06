@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { AlertCircle, Sparkles } from "lucide-react";
 import { authApi } from "../api/client";
 import { useAuth } from "../context/AuthContext.jsx";
 
@@ -13,62 +14,57 @@ export default function Login() {
 
   const submit = async (e) => {
     e.preventDefault();
-    setErr("");
-    setLoading(true);
+    setErr(""); setLoading(true);
     try {
       const { data } = await authApi.login({ email, password });
       login(data.access_token, data.user);
       navigate("/dashboard");
     } catch (e) {
-      setErr(e.response?.data?.detail || "Login failed");
-    } finally {
-      setLoading(false);
-    }
+      setErr(e.response?.data?.detail || "Login failed. Check your credentials.");
+    } finally { setLoading(false); }
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-sahulat-50 p-4">
-      <form
-        onSubmit={submit}
-        className="bg-white p-8 rounded-xl shadow-md w-full max-w-sm"
-      >
-        <h2 className="text-2xl font-bold text-sahulat-700 mb-6 text-center">
-          Sign In
-        </h2>
-        {err && (
-          <p className="text-red-600 text-sm mb-3 bg-red-50 border border-red-200 p-2 rounded">
-            {err}
+    <div className="grid min-h-screen lg:grid-cols-2">
+      <div className="hidden flex-col justify-between bg-emerald-700 p-10 text-white lg:flex">
+        <Link to="/" className="flex items-center gap-2">
+          <Sparkles className="h-5 w-5" />
+          <span className="font-bold">Sahulat AI</span>
+        </Link>
+        <div>
+          <h2 className="mb-4 text-4xl font-bold leading-tight">
+            One app.<br />Every household service.
+          </h2>
+          <p className="text-emerald-100">
+            Book plumbers, doctors, and more — all in one place, in any language.
           </p>
-        )}
-        <input
-          type="email"
-          placeholder="Email"
-          required
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          className="w-full border rounded-lg px-3 py-2 mb-3 focus:outline-sahulat-500 focus:ring-2 focus:ring-sahulat-200"
-        />
-        <input
-          type="password"
-          placeholder="Password"
-          required
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          className="w-full border rounded-lg px-3 py-2 mb-4 focus:outline-sahulat-500 focus:ring-2 focus:ring-sahulat-200"
-        />
-        <button
-          disabled={loading}
-          className="w-full bg-sahulat-600 text-white py-2 rounded-lg hover:bg-sahulat-700 disabled:opacity-50"
-        >
-          {loading ? "Signing in…" : "Sign In"}
-        </button>
-        <p className="text-sm text-center mt-4 text-gray-600">
-          No account?{" "}
-          <Link to="/register" className="text-sahulat-700 hover:underline">
-            Register
-          </Link>
-        </p>
-      </form>
+        </div>
+        <p className="text-sm text-emerald-200">© {new Date().getFullYear()} Sahulat AI</p>
+      </div>
+
+      <div className="flex items-center justify-center p-6">
+        <form onSubmit={submit} className="w-full max-w-sm">
+          <h1 className="mb-2 text-2xl font-bold text-slate-900">Welcome back</h1>
+          <p className="mb-6 text-sm text-slate-500">Sign in to continue to Sahulat AI</p>
+          {err && (
+            <div className="mb-4 flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />{err}
+            </div>
+          )}
+          <label className="mb-1 block text-sm font-medium text-slate-700">Email</label>
+          <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)}
+            className="input mb-4" placeholder="you@example.com" />
+          <label className="mb-1 block text-sm font-medium text-slate-700">Password</label>
+          <input type="password" required value={password} onChange={(e) => setPassword(e.target.value)}
+            className="input mb-6" placeholder="••••••••" />
+          <button disabled={loading} className="btn-primary w-full">
+            {loading ? "Signing in…" : "Sign in"}
+          </button>
+          <p className="mt-4 text-center text-sm text-slate-600">
+            No account? <Link to="/register" className="font-medium text-emerald-700 hover:underline">Create one</Link>
+          </p>
+        </form>
+      </div>
     </div>
   );
 }

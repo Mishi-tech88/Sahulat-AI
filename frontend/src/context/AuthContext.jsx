@@ -11,13 +11,8 @@ export function AuthProvider({ children }) {
     const t = localStorage.getItem("sahulat_token");
     const u = localStorage.getItem("sahulat_user");
     if (t && u) {
-      try {
-        setToken(t);
-        setUser(JSON.parse(u));
-      } catch {
-        localStorage.removeItem("sahulat_token");
-        localStorage.removeItem("sahulat_user");
-      }
+      try { setToken(t); setUser(JSON.parse(u)); }
+      catch { localStorage.clear(); }
     }
     setLoading(false);
   }, []);
@@ -25,15 +20,12 @@ export function AuthProvider({ children }) {
   const login = (tok, usr) => {
     localStorage.setItem("sahulat_token", tok);
     localStorage.setItem("sahulat_user", JSON.stringify(usr));
-    setToken(tok);
-    setUser(usr);
+    setToken(tok); setUser(usr);
   };
-
   const logout = () => {
     localStorage.removeItem("sahulat_token");
     localStorage.removeItem("sahulat_user");
-    setToken(null);
-    setUser(null);
+    setToken(null); setUser(null);
   };
 
   return (

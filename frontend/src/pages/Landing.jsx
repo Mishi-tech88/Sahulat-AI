@@ -1,54 +1,62 @@
 import { Link } from "react-router-dom";
-import { Sparkles, Calendar, Wallet } from "lucide-react";
+import { Sparkles, Calendar, Wallet, Shield, Languages, Zap } from "lucide-react";
 
 export default function Landing() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-sahulat-50 to-white">
-      <header className="max-w-6xl mx-auto px-4 py-5 flex justify-between items-center">
-        <h1 className="text-2xl font-bold text-sahulat-700">Sahulat AI</h1>
-        <div className="flex gap-2">
-          <Link to="/login" className="px-4 py-2 text-sahulat-700 hover:underline">
-            Login
-          </Link>
-          <Link
-            to="/register"
-            className="px-4 py-2 bg-sahulat-600 text-white rounded-lg hover:bg-sahulat-700"
-          >
-            Sign Up
-          </Link>
+    <div className="min-h-screen bg-white">
+      <header className="mx-auto flex max-w-6xl items-center justify-between px-4 py-5">
+        <div className="flex items-center gap-2">
+          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-600 text-white">
+            <Sparkles className="h-5 w-5" />
+          </div>
+          <span className="text-lg font-bold">Sahulat AI</span>
+        </div>
+        <div className="flex items-center gap-2">
+          <Link to="/login" className="btn-ghost">Sign in</Link>
+          <Link to="/register" className="btn-primary">Get started</Link>
         </div>
       </header>
 
-      <main className="max-w-4xl mx-auto px-4 pt-16 text-center">
-        <h2 className="text-4xl sm:text-5xl font-bold text-sahulat-800 mb-4">
-          Your Household, Simplified
-        </h2>
-        <p className="text-lg text-gray-600 mb-10 max-w-2xl mx-auto">
-          Book plumbers, electricians, doctors, and other services in one place  with an AI
+      <section className="mx-auto max-w-4xl px-4 py-20 text-center">
+        <span className="badge-green mb-4 inline-flex">Multi-agent AI · 3 languages</span>
+        <h1 className="mb-4 text-5xl font-bold tracking-tight text-slate-900">
+          Your household
+          <span className="text-emerald-600"> super app</span>
+        </h1>
+        <p className="mx-auto mb-8 max-w-2xl text-lg text-slate-600">
+          Book plumbers, electricians, doctors, and household services in one place — with an AI
           concierge that speaks English, Urdu, and Roman Urdu.
         </p>
+        <div className="flex flex-wrap justify-center gap-3">
+          <Link to="/register" className="btn-primary px-6 py-3 text-base">Get started free</Link>
+          <Link to="/login" className="btn-secondary px-6 py-3 text-base">Sign in</Link>
+        </div>
+      </section>
 
-        <div className="grid sm:grid-cols-3 gap-4 mb-12">
+      <section className="mx-auto max-w-6xl px-4 py-16">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {[
-            { icon: Sparkles, t: "AI Concierge", d: "Chat in 3 languages" },
-            { icon: Calendar, t: "Instant Booking", d: "Verified providers" },
-            { icon: Wallet, t: "Sahulat Wallet", d: "Simulated payments" },
+            { icon: Sparkles, t: "AI Concierge", d: "Chat naturally in English, Urdu, or Roman Urdu." },
+            { icon: Calendar, t: "Instant Booking", d: "Verified providers across home, health, and education." },
+            { icon: Wallet, t: "Sahulat Wallet", d: "Simulated payments with a full transaction history." },
+            { icon: Shield, t: "Guardrails", d: "Explicit confirmation before any booking or payment." },
+            { icon: Languages, t: "Multilingual", d: "Understands mixed-language requests." },
+            { icon: Zap, t: "Multi-agent", d: "Specialist agents for home, health, and policy." },
           ].map(({ icon: Icon, t, d }) => (
-            <div key={t} className="bg-white rounded-xl p-6 shadow-sm border">
-              <Icon className="w-8 h-8 text-sahulat-600 mx-auto mb-2" />
-              <h3 className="font-semibold">{t}</h3>
-              <p className="text-sm text-gray-500">{d}</p>
+            <div key={t} className="card p-6">
+              <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
+                <Icon className="h-5 w-5" />
+              </div>
+              <h3 className="mb-1 font-semibold text-slate-900">{t}</h3>
+              <p className="text-sm text-slate-600">{d}</p>
             </div>
           ))}
         </div>
+      </section>
 
-        <Link
-          to="/register"
-          className="inline-block px-6 py-3 bg-sahulat-600 text-white rounded-lg font-medium hover:bg-sahulat-700"
-        >
-          Get Started →
-        </Link>
-      </main>
+      <footer className="border-t border-slate-200 py-8 text-center text-sm text-slate-500">
+        Sahulat AI — Academic Project
+      </footer>
     </div>
   );
 }

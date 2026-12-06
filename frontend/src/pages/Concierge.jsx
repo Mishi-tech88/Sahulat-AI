@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from "react";
-import { Send, Bot, User, Loader2 } from "lucide-react";
+import { Send, Bot, User, Loader2, Sparkles } from "lucide-react";
 import { chatApi } from "../api/client";
 import ProviderCard from "../components/Chat/ProviderCard.jsx";
 import AgentTracePanel from "../components/Chat/AgentTracePanel.jsx";
@@ -9,7 +9,7 @@ const SUGGESTIONS = [
   "Mujhe kal electrician chahiye",
   "What is the cancellation policy?",
   "Book a dermatologist appointment",
-  "Show my previous bookings",
+  "Explain refund rules for late cancellation",
 ];
 
 export default function Concierge() {
@@ -20,70 +20,51 @@ export default function Concierge() {
   const [trace, setTrace] = useState([]);
   const bottomRef = useRef(null);
 
-  useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages, loading]);
+  useEffect(() => { bottomRef.current?.scrollIntoView({ behavior: "smooth" }); }, [messages, loading]);
 
   const send = async (text) => {
     const content = text ?? input;
     if (!content.trim() || loading) return;
     setMessages((m) => [...m, { role: "user", content }]);
-    setInput("");
-    setLoading(true);
+    setInput(""); setLoading(true);
     try {
-      const { data } = await chatApi.send({
-        message: content,
-        conversation_id: conversationId,
-      });
+      const { data } = await chatApi.send({ message: content, conversation_id: conversationId });
       setConversationId(data.conversation_id);
       setTrace(data.tool_results || []);
-      setMessages((m) => [
-        ...m,
-        {
-          role: "assistant",
-          content: data.response,
-          agent: data.agent_used,
-          toolResults: data.tool_results || [],
-        },
-      ]);
+      setMessages((m) => [...m, {
+        role: "assistant", content: data.response,
+        agent: data.agent_used, toolResults: data.tool_results || [],
+      }]);
     } catch (e) {
-      setMessages((m) => [
-        ...m,
-        {
-          role: "assistant",
-          content:
-            "Something went wrong. Check that the backend is running and OPENAI_API_KEY is set.",
-        },
-      ]);
-    } finally {
-      setLoading(false);
-    }
+      setMessages((m) => [...m, {
+        role: "assistant",
+        content: "I couldn't process that. Please verify the backend is running and OPENAI_API_KEY is set.",
+      }]);
+    } finally { setLoading(false); }
   };
 
   return (
-    <div className="flex h-[calc(100vh-10rem)] border rounded-xl overflow-hidden bg-white shadow-sm">
-      <div className="flex-1 flex flex-col">
-        <div className="p-4 border-b">
-          <h2 className="text-xl font-bold text-sahulat-800">AI Concierge</h2>
-          <p className="text-xs text-gray-500">
-            English · اردو · Roman Urdu
-          </p>
+    <div className="flex h-[calc(100vh-11rem)] overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+      <div className="flex flex-1 flex-col">
+        <div className="border-b border-slate-200 p-4">
+          <h1 className="flex items-center gap-2 text-lg font-bold text-slate-900">
+            <Sparkles className="h-5 w-5 text-emerald-600" /> AI Concierge
+          </h1>
+          <p className="text-xs text-slate-500">English · اردو · Roman Urdu</p>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-4 space-y-4">
+        <div className="flex-1 space-y-4 overflow-y-auto p-4">
           {messages.length === 0 && (
-            <div className="text-center text-gray-500 mt-10">
-              <Bot className="w-14 h-14 mx-auto mb-3 text-sahulat-600" />
-              <p className="font-medium text-gray-700">
-                Ask me anything about home services or policies.
-              </p>
-              <div className="flex flex-wrap justify-center gap-2 mt-4 max-w-lg mx-auto">
+            <div className="mx-auto mt-10 max-w-lg text-center">
+              <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600">
+                <Bot className="h-8 w-8" />
+              </div>
+              <p className="mb-1 font-semibold text-slate-900">How can I help you today?</p>
+              <p className="mb-6 text-sm text-slate-500">Ask in any language — I understand English, Urdu, and Roman Urdu.</p>
+              <div className="flex flex-wrap justify-center gap-2">
                 {SUGGESTIONS.map((s) => (
-                  <button
-                    key={s}
-                    onClick={() => send(s)}
-                    className="text-xs px-3 py-1.5 bg-sahulat-50 border border-sahulat-200 text-sahulat-700 rounded-full hover:bg-sahulat-100"
-                  >
+                  <button key={s} onClick={() => send(s)}
+                    className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-medium text-emerald-700 hover:bg-emerald-100">
                     {s}
                   </button>
                 ))}
@@ -92,66 +73,55 @@ export default function Concierge() {
           )}
 
           {messages.map((m, i) => (
-            <div
-              key={i}
-              className={`flex gap-2 ${m.role === "user" ? "justify-end" : ""}`}
-            >
+            <div key={i} className={`flex gap-2 ${m.role === "user" ? "justify-end" : ""}`}>
               {m.role === "assistant" && (
-                <Bot className="w-7 h-7 text-sahulat-600 shrink-0 mt-1" />
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white">
+                  <Bot className="h-4 w-4" />
+                </div>
               )}
-              <div
-                className={`rounded-lg px-4 py-2 max-w-[80%] ${
+              <div className={`max-w-[80%] ${m.role === "user" ? "" : "flex-1"}`}>
+                <div className={`rounded-2xl px-4 py-2.5 text-sm ${
                   m.role === "user"
-                    ? "bg-sahulat-600 text-white"
-                    : "bg-gray-100 text-gray-800"
-                }`}
-              >
-                <p className="whitespace-pre-wrap text-sm">{m.content}</p>
-
+                    ? "rounded-br-md bg-emerald-600 text-white"
+                    : "rounded-bl-md bg-slate-100 text-slate-800"
+                }`}>
+                  <p className="whitespace-pre-wrap">{m.content}</p>
+                </div>
                 {m.toolResults?.map((t, j) => {
-                  if (t.tool === "search_providers") {
-                    return <ProviderCard key={j} providers={t.result} />;
-                  }
+                  if (t.tool === "search_providers") return <ProviderCard key={j} providers={t.result} />;
                   return null;
                 })}
-
-                {m.agent && (
-                  <p className="text-xs mt-2 opacity-60 italic">
-                    via {m.agent}
-                  </p>
-                )}
+                {m.agent && <p className="mt-1 text-xs italic text-slate-400">via {m.agent}</p>}
               </div>
               {m.role === "user" && (
-                <User className="w-7 h-7 text-gray-500 shrink-0 mt-1" />
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-300 text-slate-700">
+                  <User className="h-4 w-4" />
+                </div>
               )}
             </div>
           ))}
 
           {loading && (
-            <div className="flex items-center gap-2 text-sahulat-600 text-sm">
-              <Loader2 className="w-4 h-4 animate-spin" />
+            <div className="flex items-center gap-2 text-sm text-emerald-600">
+              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-100">
+                <Loader2 className="h-4 w-4 animate-spin" />
+              </div>
               Concierge is thinking…
             </div>
           )}
-
           <div ref={bottomRef} />
         </div>
 
-        <div className="p-3 border-t flex gap-2 bg-white">
-          <input
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            onKeyDown={(e) => e.key === "Enter" && send()}
-            placeholder="Type in English, Urdu, or Roman Urdu…"
-            className="flex-1 border rounded-lg px-4 py-2 text-sm focus:outline-sahulat-500 focus:ring-2 focus:ring-sahulat-200"
-          />
-          <button
-            onClick={() => send()}
-            disabled={loading || !input.trim()}
-            className="bg-sahulat-600 text-white px-4 py-2 rounded-lg hover:bg-sahulat-700 disabled:opacity-40"
-          >
-            <Send className="w-5 h-5" />
-          </button>
+        <div className="border-t border-slate-200 bg-white p-3">
+          <div className="flex gap-2">
+            <input value={input} onChange={(e) => setInput(e.target.value)}
+              onKeyDown={(e) => e.key === "Enter" && !e.shiftKey && send()}
+              placeholder="Type your message…"
+              className="input" disabled={loading} />
+            <button onClick={() => send()} disabled={loading || !input.trim()} className="btn-primary">
+              <Send className="h-4 w-4" />
+            </button>
+          </div>
         </div>
       </div>
 
